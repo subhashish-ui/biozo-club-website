@@ -10,8 +10,6 @@ const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 
 const app = express();
-app.set('trust proxy', 1);
-
 const PORT = process.env.PORT || 3000;
 const DB_FILE = path.resolve(__dirname, 'biozo.db');
 
@@ -35,7 +33,7 @@ app.use(passport.session());
 passport.use(new GoogleStrategy({
   clientID: process.env.GOOGLE_CLIENT_ID,
   clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-  callbackURL: `${process.env.APP_URL}/auth/google/callback`
+  callbackURL: 'http://localhost:3000/auth/google/callback'
 },
 (accessToken, refreshToken, profile, done) => {
   const email = profile.emails?.[0]?.value?.toLowerCase();
@@ -49,11 +47,7 @@ passport.use(new GoogleStrategy({
     [email],
     (err, admin) => {
       if (err) return done(err);
-      if (!admin) {
-   console.log('ADMIN NOT FOUND:', email);
-   return done(null, false);
- }
- console.log('ADMIN FOUND:', email, admin.role);
+      if (!admin) return done(null, false);
 
       return done(null, {
         email: admin.email,
@@ -72,14 +66,8 @@ passport.deserializeUser((user, done) => {
   done(null, user);
 });
 
-console.log('Google login route registered');
-
 // Start Google login
 app.get('/auth/google',
-  (req, res, next) => {
-    console.log('Google login route hit');
-    next();
-  },
   passport.authenticate('google', {
     scope: ['profile', 'email']
   })
@@ -91,7 +79,6 @@ app.get('/auth/google/callback',
     failureRedirect: '/login.html'
   }),
   (req, res) => {
-    console.log('GOOGLE CALLBACK SUCCESS');
     res.redirect('/admin.html');
   }
 );
