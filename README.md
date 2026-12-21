@@ -34,3 +34,6 @@ This project now includes:
 ## Deployment
 
 This can be deployed to any Node.js host that supports Express, such as Vercel (serverless), Render, Railway, or Heroku.
+
+
+Vercel deployment configuration updated.
