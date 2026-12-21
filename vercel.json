@@ -8,12 +8,20 @@
     {
       "src": "images/**",
       "use": "@vercel/static"
+    },
+    {
+      "src": "google*.html",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
     {
       "src": "/images/(.*)",
       "dest": "/images/$1"
+    },
+    {
+      "src": "/(google.*\\.html)",
+      "dest": "/$1"
     },
     {
       "src": "/(.*)",
