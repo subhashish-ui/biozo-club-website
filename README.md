@@ -2,7 +2,7 @@
 
 This project now includes:
 
-- `biozo9.html`: frontend portal page
+- `biozo9.html`: frontend portal page 
 - `server.js`: Express backend with SQLite database persistence
 - `biozo.db`: local SQLite database file (ignored by git)
 - `package.json`: Node.js dependencies and start scripts
