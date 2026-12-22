@@ -1046,41 +1046,20 @@
 
         // --- THEME TOGGLE (Dark / Light) ---
         function applyTheme(theme) {
-            const root = document.body;
-            if (theme === 'dark') {
-                root.classList.add('dark');
-                // update toggle icon if present
-                const btn = document.getElementById('themeToggle');
-                if (btn) btn.textContent = '☀️';
-            } else {
-                root.classList.remove('dark');
-                const btn = document.getElementById('themeToggle');
-                if (btn) btn.textContent = '🌙';
-            }
-        }
+    document.body.classList.add('dark');
 
-        function toggleTheme() {
-            const current = document.body.classList.contains('dark') ? 'dark' : 'light';
-            const next = current === 'dark' ? 'light' : 'dark';
-            applyTheme(next);
-            try { localStorage.setItem('biozo-theme', next); } catch (e) { /* ignore */ }
-        }
+    const btn = document.getElementById('themeToggle');
+    if (btn) btn.style.display = 'none';
+}
 
-        // Apply persisted theme on load
-        (function() {
-            try {
-                const stored = localStorage.getItem('biozo-theme');
-                if (stored) applyTheme(stored);
-                else {
-                    // Respect system preference if no stored preference
-                    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    applyTheme(prefersDark ? 'dark' : 'light');
-                }
-            } catch (e) {
-                // fallback to light
-                applyTheme('light');
-            }
-        })();
+      function toggleTheme() {
+    applyTheme('dark');
+}
+
+// Permanently enable dark mode
+(function() {
+    applyTheme('dark');
+})();
 
         // --- COUNTER ANIMATION FOR IMPACT STATS ---
         function animateCounter(el) {
