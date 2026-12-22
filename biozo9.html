@@ -69,6 +69,19 @@
             z-index: 0;
             pointer-events: none;
         }
+        /* Fix application form text visibility */
+#inductionForm input,
+#inductionForm textarea,
+#inductionForm select {
+    color: #ffffff !important;
+    background-color: #1f2937 !important;
+    caret-color: #ffffff;
+}
+
+#inductionForm input::placeholder,
+#inductionForm textarea::placeholder {
+    color: #9ca3af !important;
+}
     </style>
 
     <!-- Placeholder Comments Required by Instruction -->
